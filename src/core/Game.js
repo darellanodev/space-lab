@@ -249,29 +249,24 @@ export class Game {
     return found;
   }
 
+  /** The character plays the baked clips (public/animations/character.json): idle, walk and run. */
   _setupAnimations(character) {
-    const clips = character.animations;
-    console.info('[animations]', clips.map((c) => `${c.name} (${c.duration.toFixed(2)}s)`));
-    this.clipsInfo = clips.map((c) => `${c.name} ${c.duration.toFixed(2)}s`).join(', ') || 'none';
-    if (!clips.length) return;
+    if (!this.bakedClips || !this.bakedClips.length) {
+      console.warn('[animations] baked animations not found');
+      return;
+    }
     this.animCharacter = character;
-    this.origClips = clips;
-    this._applyClipMode(1);
+    this._applyClips(this.bakedClips);
   }
 
-  /** Mode 1 = baked clips (default), mode 2 = original clips of the FBX (for comparing). */
-  _applyClipMode(mode) {
+  _applyClips(clips) {
     const character = this.animCharacter;
-    if (!character) return;
-    const clips = mode === 1 && this.bakedClips ? this.bakedClips : this.origClips;
     character.traverse((n) => { if (n.isSkinnedMesh) n.skeleton.pose(); });
     if (this.mixer) this.mixer.stopAllAction();
     this.mixer = new THREE.AnimationMixer(character);
     this.actions = {};
     this.currentAction = null;
-    // Clip names in the FBX look like "rig|Idle". We keep only the last part, in lower case.
-    for (const clip of clips) this.actions[clip.name.split('|').pop().toLowerCase()] = this.mixer.clipAction(clip);
-    this.clipMode = mode;
+    for (const clip of clips) this.actions[clip.name.toLowerCase()] = this.mixer.clipAction(clip);
     this._fixOrientation(character);
     this._play(this.actions.idle ? 'idle' : Object.keys(this.actions)[0]);
   }

@@ -12,7 +12,10 @@ async function main() {
     game.start();
     await game.loadContent();
     const loading = document.getElementById('loading');
-    if (game.loadError) document.getElementById('loading-text').textContent = 'Could not load the level';
+    if (game.loadError) {
+      document.getElementById('loading-text').textContent = `Could not load the level\n${game.loadError}`;
+      document.getElementById('loading-text').style.cssText = 'white-space: pre-wrap; text-align: center; font-size: 20px; padding: 0 16px';
+    }
     else loading.style.display = 'none';
   } else {
     const { Menu } = await import('./ui/Menu.js');

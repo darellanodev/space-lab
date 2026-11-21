@@ -36,6 +36,7 @@ export class Assets {
   /** Loads an FBX model. Returns the Object3D (with `.animations`). */
   async loadFBX(file) {
     const model = await this.fbxLoader.loadAsync(`${BASE}models/${file}`);
+    if (!model.animations) model.animations = [];
     let meshes = 0;
     const extra = [];
     model.traverse((node) => {
