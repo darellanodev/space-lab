@@ -1,9 +1,15 @@
 import { Nav } from './core/Nav.js';
-import { isTouchDevice, prepareTouchScreen } from './core/Device.js';
+
+/** Offline support (only in the built game, not in development). */
+function registerServiceWorker() {
+  if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+    navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js?v=${__APP_VERSION__}`).catch(() => {});
+  }
+}
 
 async function main() {
+  registerServiceWorker();
   const screen = Nav.current();
-  if (isTouchDevice()) prepareTouchScreen();
   if (screen.screen === 'game') {
     document.body.classList.add('playing');
     document.getElementById('loading-text').textContent = `LOADING LEVEL ${screen.level}`;
