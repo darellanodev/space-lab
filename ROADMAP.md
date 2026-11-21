@@ -33,7 +33,7 @@ Each delivery: `spacelab-v0-X-0.zip` with `manifest.json` and `package.json` in 
 | 0.16.0 | Touch / mobile controls | ✅ |
 | 0.17.0 | Loading bar, separate Three.js file for the browser cache | ✅ |
 | 0.18.0 | Smaller files: images to WebP and lighter music (public/ from 20 MB to 8 MB) | ✅ |
-| 0.19.0 | Smaller character model (remove unused bones) | ☐ |
+| 0.19.0 | Smaller character model: animations removed from the FBX (3.9 MB to 1 MB) | ✅ |
 
 ## Waiting for files
 - [x] All models (`Assets/Meshes`, `.fbx`) and character / skybox textures

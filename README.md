@@ -105,10 +105,17 @@ python tools/unity2json.py materials public/levels/materials.json unity-meta/gui
 
 ## Utility to bake the character animations
 
-The animations of the FBX are baked to `public/animations/character.json` (needs Python 3 and numpy):
+The animations of the character FBX are baked to `public/animations/character.json` (needs Python 3 and numpy).
+Use the ORIGINAL `character.fbx` of the Unity project (the one with animations), not the one in `public/models`:
 
 ```bash
-python tools/bake_animations.py public/models/character.fbx public/animations/character.json 30
+python tools/bake_animations.py path/to/original/character.fbx public/animations/character.json 30
+```
+
+Then remove the animations from the FBX of the game, because the game plays the baked ones:
+
+```bash
+python tools/strip_fbx_animation.py path/to/original/character.fbx public/models/character.fbx
 ```
 
 ## Utility to make the files smaller
