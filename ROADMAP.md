@@ -55,4 +55,3 @@ Each delivery: `spacelab-v0-X-0.zip` with `manifest.json` and `package.json` in 
 - [ ] Main menu picture (`public/textures/ui/portadas/portada.png`): remove the version number from the design.
 - [ ] Tutorial page 4 for phones (`tutorial_pag4_mobile.png`): change the picture so it looks like the real touch controls (floating joystick on the left, JUMP button on the right, EXIT button at the top right).
 - [ ] Credits picture (`creditos.png`): it says Unity. Change the text to say that the game was first made with Unity and that this version was ported to Three.js.
-- [ ] App icon (`public/icons/*.png`): now it is the astronaut head cut from the cover. Make a nicer 512 x 512 icon (and a maskable one with the drawing inside the central 80 %).

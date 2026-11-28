@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
+  <title>SpaceLab</title>
+</head>
+<body style="background:#000;color:#fff;font-family:sans-serif">
+  <script>
+    // GitHub Pages shows this page when an address does not exist.
+    // The game is at the first folder of the address (for example /space-lab/), so we go there.
+    var folder = location.pathname.split('/')[1];
+    location.replace(folder ? '/' + folder + '/' : '/');
+  </script>
+  <noscript>Page not found. <a href="./">Go to the game</a></noscript>
+</body>
+</html>

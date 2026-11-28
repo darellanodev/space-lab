@@ -1,9 +1,8 @@
 {
   "name": "SpaceLab",
   "short_name": "SpaceLab",
-  "id": "./",
   "description": "Web port (Three.js) of the 3D arcade game SpaceLab, originally made in Unity.",
-  "version": "0.20.0",
+  "version": "0.20.2",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -128,7 +128,7 @@ python tools/strip_fbx_animation.py path/to/original/character.fbx public/models
 The game can be installed from the browser menu ("Add to Home screen" / "Install app").
 It opens as an app in landscape with the system bars visible (status bar on top and buttons at the bottom, with a black background) and
 it works offline after the first visit. The files are saved by `public/sw.js`; a new version of the game uses a new cache.
-Icons: `public/icons`. Settings: `manifest.json`. The service worker only runs in the built game (`pnpm build`), not in development.
+Icons: `public/icons`. Settings: `manifest.json`. In the GitHub Actions build, the start address of the app is set to `/<repository>/` (see `vite.config.js`), and `public/404.html` sends wrong addresses back to the game. The service worker only runs in the built game (`pnpm build`), not in development.
 
 ## Saved data
 
